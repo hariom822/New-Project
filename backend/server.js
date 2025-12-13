@@ -8,7 +8,7 @@ const port = 8080
 app.use(cors())
 
     app.use(express.json());
-mongoose.connect(url)
+    mongoose.connect(url)
     .then(() => { console.log("connection is successful") })
     .catch((err) => { console.log("database is not connecting", err )})
 
@@ -24,4 +24,3 @@ app.use('/employees', employeeRouter)
 app.listen(port, () => {
     console.log(`server is running yas on ${port}`)
 })
-

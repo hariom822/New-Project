@@ -8,17 +8,36 @@ const Showall = () => {
   const [tr, setTr] = useState(false);
   const [one, setOne] = useState(false);
   const [moreDetailId, setMoreDetailId] = useState(null);
-
+  const navigate=useNavigate()
   useEffect(() => {
     showdata();
   }, []); 
-
   const showdata = async () => {
-    const res = await axios.get("http://localhost:8080/users/alluser");
+       const token=JSON.parse(localStorage.getItem("token"))
+        console.log(token)
+        try{
+    const res = await axios.get("http://localhost:8080/users/alluser",{
+        headers:{
+            Authorization:`Bearer ${token}`
+        }
+    })
     setShow(res.data);
+  }
+    catch(error){
+      if(error.response?.data.message==="Token expired"){
+        alert("token expire ");
+        localStorage.removeItem("token");
+        navigate("/login")
+        return;
+      }
+      console.error("error fetching data",error)
+    }
+    // const res = await axios.get("http://localhost:8080/users/alluser");
+   
     setTr(true);
     setOne(false);
     setMoreDetailId(null);
+   
   };
 
   const deletedata = async (id) => {
@@ -29,14 +48,12 @@ const Showall = () => {
     setOne(false);
     setMoreDetailId(null);
   };
-
-  const navigate = useNavigate();
   const goToFindone = (id) => {
     navigate(`/findone/${id}`);
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-gray-900 to-black text-white p-6">
+    <div className="min-h-screen bg-gradient-to-r from-gray-900 to-black text-white p-6 ml-64">
       {tr ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {show.map((x) => (

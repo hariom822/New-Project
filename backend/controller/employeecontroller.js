@@ -22,7 +22,8 @@ exports.allemployee=async(req,res)=>{
 }
 exports.oneemployee=async(req,res)=>{
     try {
-        const employees=await employee.findOne()
+        const {id}=req.params
+        const employees=await employee.findById(id)
         res.status(200).json(employees)
     } catch (error) {
         res.status(500).json({message:error.message})

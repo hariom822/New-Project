@@ -25,7 +25,8 @@ exports.allstudent=async(req,res)=>{
 };
 exports.onestudent=async(req,res)=>{
     try{
-        const students=await student.findOne()
+        const {id}=req.params
+        const students=await student.findById(id)
         res.status(200).json(students)
     }
     catch(err){

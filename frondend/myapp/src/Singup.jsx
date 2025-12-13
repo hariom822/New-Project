@@ -22,12 +22,21 @@ const Singup = () => {
     gender: "",
     password: "",
   })
-
+const navigate=useNavigate()
   const formdata = async (e) => {
     e.preventDefault()
     await axios.post("http://localhost:8080/users/", data)
     console.log(data)
+    const token=JSON.parse(localStorage.getItem("token"))
+        console.log(token)
     alert("Data Submitted Successfully")
+     const result=axios.post("http://localhost:8080/users/",data,{
+        headers:{
+            'Authorization':`Bearer ${token}`
+        }
+     })
+     console.log(result)
+     navigate('/login')
     setData({
       firstname: "",
       lastname: "",

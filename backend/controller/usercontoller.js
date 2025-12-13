@@ -1,7 +1,7 @@
 const User = require('../model/usermodel');
   const bcrypt = require('bcrypt');
   const jwt = require('jsonwebtoken');
-  const secrgetkey="fyhfguyvyuykuyukyukyuyu"
+  const secretkey="fyhfguyvyuykuyukyukyuyu"
 exports.signup = async (req, res) => {   
     try {
         const { firstname, password, email, phone } = req.body;
@@ -34,7 +34,7 @@ exports.loginuser = async (req, res) => {
         const dbpassword = user.password;
         const isMatch = await bcrypt.compare(password, dbpassword);
         if (isMatch) {
-            const token = jwt.sign({ email}, secrgetkey);
+            const token = jwt.sign({ email}, secretkey,{expiresIn :'1m'});
             console.log(token);
            return res.status(200).json({ message: "Login successful" ,token:token});
         }else{

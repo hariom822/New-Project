@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 const Login = () => {
   const [form, setForm] = useState({
     email: "",
     password: ""
   });
   const [error, setError] = useState({});
-
+  const navigate=useNavigate()
   const datasumit = async (e) => {
     e.preventDefault();
     const arr = {};
@@ -18,8 +18,10 @@ const Login = () => {
     if (Object.keys(arr).length === 0) {
       try {
         const user = await axios.post("http://localhost:8080/users/loginuser", form);
-        console.log(user);
+        console.log(user.data);
+        localStorage.setItem("token", JSON.stringify(user.data.token));
         alert("Login successfully");
+        navigate("/studentshow")
       } catch (err) {
         alert("Login failed");
         console.error(err);
